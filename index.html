@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --card: #161616;
+      --border: #2a2a2a;
+      --accent: #c8ff00;
+      --text: #f0f0f0;
+      --muted: #666;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* animated grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(420px, 92vw);
+      padding: 3rem 0 4rem;
+    }
+
+    /* header */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2.5s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 3.8rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.15s ease forwards;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* link cards */
+    .links { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 60%, rgba(200,255,0,0.04));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      background: #1a1a1a;
+    }
+
+    .link-card:hover::after { opacity: 1; }
+
+    .link-card:nth-child(1) { animation-delay: 0.25s; }
+    .link-card:nth-child(2) { animation-delay: 0.35s; }
+    .link-card:nth-child(3) { animation-delay: 0.45s; }
+    .link-card:nth-child(4) { animation-delay: 0.55s; }
+
+    .icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+    }
+
+    .icon-wrap.line    { background: #06C755; }
+    .icon-wrap.ig      { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .icon-wrap.fb      { background: #1877F2; }
+    .icon-wrap.email   { background: #2a2a2a; border: 1px solid var(--border); }
+
+    .label {
+      flex: 1;
+    }
+    .label strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .label span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .link-card:hover .arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #333;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="dot"></div>
+    <h1>TIGGER<span>.</span></h1>
+    <p class="subtitle">Contact & Social</p>
+  </div>
+
+  <div class="divider"><span>ช่องทางติดต่อ</span></div>
+
+  <div class="links">
+
+    <a class="link-card" href="https://line.me/ti/p/zv4VXfJaDN" target="_blank" rel="noopener">
+      <div class="icon-wrap line">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19.952 11.157c0-4.07-4.08-7.38-9.093-7.38S1.766 7.087 1.766 11.157c0 3.648 3.236 6.703 7.607 7.284.296.064.7.195.802.447.091.229.06.588.029.82l-.13.775c-.04.228-.183.893.782.487.964-.406 5.204-3.065 7.102-5.248 1.31-1.437 1.994-2.9 1.994-4.565z"/><path d="M9.29 9.5H8.46a.23.23 0 0 0-.23.23v3.54a.23.23 0 0 0 .23.23h.83a.23.23 0 0 0 .23-.23V9.73a.23.23 0 0 0-.23-.23zm5.13 0h-.83a.23.23 0 0 0-.23.23v2.1l-1.62-2.22a.23.23 0 0 0-.19-.11h-.83a.23.23 0 0 0-.23.23v3.54a.23.23 0 0 0 .23.23h.83a.23.23 0 0 0 .23-.23v-2.1l1.63 2.23a.23.23 0 0 0 .18.1h.83a.23.23 0 0 0 .23-.23V9.73a.23.23 0 0 0-.23-.23zm-7.22 0H6.37a.23.23 0 0 0-.23.23v3.54a.23.23 0 0 0 .23.23h.83a.23.23 0 0 0 .23-.23V9.73a.23.23 0 0 0-.23-.23zm9.09.83h-.57V9.5h-1.77a.23.23 0 0 0-.23.23v3.54a.23.23 0 0 0 .23.23h1.77v-.83h-.94v-.6h.94v-.83h-.94v-.6h.94V9.5h.57a.23.23 0 0 0 0-.46z" fill="white"/></svg>
+      </div>
+      <div class="label">
+        <strong>LINE</strong>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="link-card" href="https://www.instagram.com/tigger_yotsaphat?igsh=MW11ZXcyMjI0ZnR6Zw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+      <div class="icon-wrap ig">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </div>
+      <div class="label">
+        <strong>Instagram</strong>
+        <span>@tigger_yotsaphat</span>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="link-card" href="https://www.facebook.com/share/1DjVmZ3btK/?mibextid=wwXIfr" target="_blank" rel="noopener">
+      <div class="icon-wrap fb">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+      </div>
+      <div class="label">
+        <strong>Facebook</strong>
+        <span>ติดตามเพจ</span>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="link-card" href="mailto:Yotsaphat.tigger@gmail.com">
+      <div class="icon-wrap email">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </div>
+      <div class="label">
+        <strong>Email</strong>
+        <span>Yotsaphat.tigger@gmail.com</span>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="footer">© Tigger · All rights reserved</div>
+</div>
+</body>
+</html>
